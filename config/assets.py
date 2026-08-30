@@ -1,0 +1,15 @@
+ASSETS = {
+    "AAPL": "Apple",
+    "MSFT": "Microsoft",
+    "NVDA": "NVIDIA",
+    "AMZN": "Amazon",
+    "JPM": "JPMorgan Chase",
+    "XOM": "Exxon Mobil",
+    "JNJ": "Johnson & Johnson",
+    "KO": "Coca-Cola",
+    "PG": "Procter & Gamble",
+    "TSLA": "Tesla",
+    "SPY": "S&P 500 ETF",
+    "GLD": "Gold ETF",
+    "TLT": "20+ Year Treasury Bond ETF",
+}
