@@ -7,48 +7,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 from src.database.connection import engine
 
 
-FEATURE_COLUMNS = [
-    "return_1d",
-    "return_5d",
-    "return_20d",
-    "return_60d",
-    "return_252d",
-    "volatility_5d",
-    "volatility_20d",
-    "volatility_60d",
-    "volatility_252d",
-    "annualized_volatility_5d",
-    "annualized_volatility_20d",
-    "annualized_volatility_60d",
-    "annualized_volatility_252d",
-    "sma_20",
-    "sma_50",
-    "sma_200",
-    "price_vs_sma20",
-    "price_vs_sma50",
-    "price_vs_sma200",
-    "sma20_vs_sma50",
-    "sma50_vs_sma200",
-    "momentum_20d",
-    "momentum_60d",
-    "momentum_252d",
-    "volume_change_1d",
-    "volume_sma_20",
-    "volume_ratio_20",
-    "volume_zscore_20",
-    "drawdown",
-    "max_drawdown_60d",
-    "max_drawdown_252d",
-    "correlation_spy_20",
-    "correlation_spy_60",
-    "beta_spy_20",
-    "beta_spy_60",
-    "beta_spy_252",
-    "relative_return_spy_5",
-    "relative_return_spy_20",
-    "relative_return_spy_60",
-    "relative_return_spy_252",
-]
+from src.features.columns import FEATURE_COLUMNS  # noqa: E402
 
 TARGET_COLUMN = "target_return_5d"
 

@@ -11,6 +11,16 @@ from src.dashboard.api_client import (
     get_recommendations,
     get_stocks,
 )
+from src.dashboard.research_view import research_section
+
+
+RESEARCH_CAVEAT = (
+    "Research finding: in out-of-sample testing (2015–2026) the model's "
+    "rankings tracked asset volatility (≈0.7 correlation) and showed no "
+    "risk-adjusted edge over simple rules. Treat these rankings as a "
+    "volatility/momentum-tilted ordering, not as buy/sell advice. "
+    "See 'Backtest & Research' for the evidence."
+)
 
 
 st.set_page_config(
@@ -44,6 +54,7 @@ def recommendations_section(api_base_url: str) -> None:
         "Latest model rankings. Confidence is a rank percentile, "
         "not a calibrated probability."
     )
+    st.info(RESEARCH_CAVEAT)
 
     try:
         recommendations = get_recommendations(api_base_url)
@@ -72,7 +83,7 @@ def recommendations_section(api_base_url: str) -> None:
     st.dataframe(
         table[columns],
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
 
     st.subheader("How to interpret recommendations")
@@ -131,7 +142,7 @@ def stock_explorer_section(
     st.dataframe(
         latest.to_frame().T,
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
 
 
@@ -166,15 +177,32 @@ def model_insights_section(
     )
     st.caption(f"Model version: {explanation['model_version']}")
 
-    st.subheader("Global XGBoost Feature Importance")
+    st.subheader("Why this score? Per-prediction feature contributions")
     st.caption(
-        "These are global model importances, not per-prediction "
-        "feature contributions."
+        "SHAP contributions for this ticker's latest score: positive "
+        "values pushed the score up, negative values pushed it down. "
+        f"Base score {explanation['base_score']:.4f} + all contributions "
+        f"= ranking score {explanation['ranking_score']:.4f}. "
+        "Across all out-of-sample predictions, volatility features are the "
+        "largest drivers of the score (see Backtest & Research)."
+    )
+
+    contributions = pd.DataFrame(explanation["top_features"])
+    st.bar_chart(
+        contributions.set_index("feature_name")["contribution"],
+        horizontal=True,
     )
     st.dataframe(
-        pd.DataFrame(explanation["top_features"]),
+        contributions[
+            [
+                "feature_name",
+                "feature_value",
+                "contribution",
+                "feature_importance",
+            ]
+        ],
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
 
 
@@ -192,6 +220,22 @@ def main() -> None:
         st.cache_data.clear()
         st.rerun()
 
+    section = st.radio(
+        "Dashboard section",
+        options=[
+            "Recommendations",
+            "Stock Explorer",
+            "Model Insights",
+            "Backtest & Research",
+        ],
+        horizontal=True,
+    )
+
+    # The research view reads reports/ from disk and works without the API.
+    if section == "Backtest & Research":
+        research_section()
+        return
+
     try:
         stocks = load_stocks(api_base_url)
     except ApiClientError as error:
@@ -205,15 +249,6 @@ def main() -> None:
     ticker = st.sidebar.selectbox(
         "Ticker",
         options=stocks,
-    )
-    section = st.radio(
-        "Dashboard section",
-        options=[
-            "Recommendations",
-            "Stock Explorer",
-            "Model Insights",
-        ],
-        horizontal=True,
     )
 
     if section == "Recommendations":

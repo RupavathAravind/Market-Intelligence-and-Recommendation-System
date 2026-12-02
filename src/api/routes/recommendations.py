@@ -119,6 +119,7 @@ def recommendation_explanation(
         ],
         "rank": recommendation_data["rank"],
         "ranking_score": result["ranking_score"],
+        "base_score": result["base_score"],
         "model_version": recommendation_data["model_version"],
         "top_features": result["top_features"],
     }

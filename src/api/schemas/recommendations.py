@@ -29,6 +29,13 @@ class FeatureImportance(BaseModel):
     feature_value: float = Field(
         description="Latest value supplied to the ranking model."
     )
+    contribution: float = Field(
+        description=(
+            "Per-prediction SHAP contribution: how much this feature "
+            "raised (+) or lowered (-) this ticker's ranking score "
+            "relative to the model's base score."
+        ),
+    )
     feature_importance: float = Field(
         ge=0.0,
         description=(
@@ -58,9 +65,15 @@ class RecommendationExplanation(BaseModel):
     model_version: str = Field(
         description="Version identifier saved with the recommendation."
     )
+    base_score: float = Field(
+        description=(
+            "Model's expected score before any feature contributions. "
+            "base_score + sum of all contributions = ranking_score."
+        )
+    )
     top_features: list[FeatureImportance] = Field(
         description=(
-            "Highest-importance model inputs, ordered by native "
-            "XGBoost feature importance."
+            "Model inputs with the largest per-prediction SHAP "
+            "contributions (by absolute value) for this ticker."
         )
     )

@@ -1,0 +1,594 @@
+
+
+######## production_replica ########
+Universe: 13 assets | features: 40 | execution lag: 0 day(s) | cs-rank: False
+Test periods: 599 (2015-01-02 -> 2026-11-23), top-3, 5 bps per unit traded
+
+Performance (non-overlapping 5-day periods)
+===========================================
+                                   Annual return  Annual volatility  Sharpe  Max drawdown  Hit rate  Avg turnover  Beta  Alpha (ann.)  Alpha t-stat  Active vs EW (ann.)  t vs EW
+Strategy                                                                                                                                                                         
+XGB top-k (net)                            0.391              0.350   1.120        -0.395     0.596         0.425 1.552         0.180         2.472                0.179    2.623
+XGB top-k inv-vol (net)                    0.345              0.313   1.104        -0.339     0.591         0.562 1.410         0.153         2.387                0.133    2.239
+Momentum 12-1 top-k (net)                  0.372              0.291   1.235        -0.379     0.593         0.242 1.274         0.185         3.024                0.146    2.631
+Reversal 1M top-k (net)                    0.183              0.266   0.766        -0.446     0.571         0.816 1.133         0.049         0.849               -0.010   -0.185
+Low volatility top-k (net)                 0.088              0.093   0.957        -0.187     0.584         0.190 0.275         0.052         2.142               -0.124   -3.207
+High volatility top-k (net)                0.456              0.371   1.202        -0.550     0.574         0.113 1.709         0.211         2.864                0.232    3.249
+Relative strength 60D top-k (net)          0.346              0.265   1.256        -0.386     0.588         0.415 0.956         0.202         3.179                0.120    2.151
+Equal-weight universe                      0.223              0.153   1.391        -0.257     0.633           NaN 0.882         0.092         5.065                0.000      NaN
+SPY                                        0.132              0.159   0.862        -0.291     0.623           NaN   NaN           NaN           NaN                  NaN      NaN
+
+Model vs 1,000 random top-3 portfolios
+======================================
+                                Model (gross)  Random median  Random 95th pct  Model percentile
+Mean return (ann., arithmetic)          0.403          0.212            0.279             1.000
+Sharpe                                  1.151          1.039            1.365             0.723
+
+Rank IC (Spearman of score vs realised 5-day return)
+====================================================
+                                  Mean IC  IC std  IC IR  IC t-stat  IC > 0
+XGB score                           0.032   0.349  0.092      2.243   0.553
+Momentum 12-1                       0.040   0.390  0.103      2.524   0.544
+Reversal 1M                        -0.007   0.386 -0.019     -0.473   0.474
+Low volatility                     -0.053   0.426 -0.125     -3.064   0.456
+High volatility                     0.053   0.426  0.125      3.064   0.543
+Relative strength 60D               0.017   0.373  0.046      1.120   0.513
+XGB score vs vol-adjusted return    0.003   0.314  0.009      0.225   0.484
+
+Top-3 minus bottom-3 spread: 28.64% ann., t = 3.13
+
+Model score vs simple signals
+=============================
+                       Avg cross-sectional Spearman with XGB score
+Momentum 12-1                                                0.202
+Reversal 1M                                                  0.005
+Low volatility                                              -0.667
+High volatility                                              0.667
+Relative strength 60D                                        0.093
+
+Selection frequency: NVDA 90%, TSLA 84%, AMZN 43%, XOM 28%, AAPL 20%, TLT 12%, JPM 8%, GLD 8%, MSFT 3%, JNJ 2%, KO 2%, PG 1%
+
+Cost sensitivity (XGB top-3, equal weight)
+==========================================
+        Annual return  Sharpe
+0 bps           0.406   1.151
+5 bps           0.391   1.120
+10 bps          0.376   1.090
+20 bps          0.347   1.028
+50 bps          0.264   0.844
+
+By calendar year (compounded returns)
+=====================================
+      model  universe    spy  mean_ic  periods  beat universe
+year                                                         
+2015  0.436     0.076 -0.036    0.079       51           True
+2016  0.591     0.298  0.193    0.054       50           True
+2017  0.459     0.302  0.209    0.048       50           True
+2018 -0.132     0.026 -0.027    0.036       51          False
+2019  0.345     0.361  0.284    0.044       50          False
+2020  1.255     0.578  0.200    0.037       51           True
+2021  0.713     0.287  0.245   -0.006       50           True
+2022 -0.281    -0.179 -0.167   -0.020       50          False
+2023  0.992     0.379  0.240    0.060       50           True
+2024  0.999     0.340  0.274    0.003       51           True
+2025  0.215     0.238  0.183   -0.007       50          False
+2026 -0.031     0.126  0.080    0.058       45          False
+Years beating EW universe: 7 / 12
+
+By market regime (known at signal date)
+=======================================
+                Periods  Mean IC  Active vs EW (ann.)  t (active)
+Regime                                                           
+SPY < 200d SMA      102    0.047                0.333       1.440
+SPY > 200d SMA      497    0.029                0.147       2.192
+Low vol             296    0.030                0.123       1.403
+High vol            303    0.034                0.233       2.242
+
+Top-10 features by mean |SHAP| (out-of-sample)
+==============================================
+                        0
+volatility_252d    0.1975
+sma_200            0.1031
+correlation_spy_60 0.0972
+sma_20             0.0858
+sma_50             0.0665
+beta_spy_252       0.0543
+correlation_spy_20 0.0479
+drawdown           0.0343
+beta_spy_60        0.0313
+volatility_60d     0.0299
+
+
+######## production_t1 ########
+Universe: 13 assets | features: 40 | execution lag: 1 day(s) | cs-rank: False
+Test periods: 598 (2015-01-02 -> 2026-11-16), top-3, 5 bps per unit traded
+
+Performance (non-overlapping 5-day periods)
+===========================================
+                                   Annual return  Annual volatility  Sharpe  Max drawdown  Hit rate  Avg turnover  Beta  Alpha (ann.)  Alpha t-stat  Active vs EW (ann.)  t vs EW
+Strategy                                                                                                                                                                         
+XGB top-k (net)                            0.360              0.353   1.050        -0.384     0.587         0.391 1.539         0.158         2.285                0.157    2.394
+XGB top-k inv-vol (net)                    0.294              0.319   0.971        -0.348     0.579         0.535 1.404         0.115         1.871                0.096    1.676
+Momentum 12-1 top-k (net)                  0.344              0.298   1.146        -0.358     0.600         0.242 1.285         0.163         2.772                0.127    2.347
+Reversal 1M top-k (net)                    0.177              0.274   0.735        -0.420     0.574         0.817 1.152         0.042         0.748               -0.013   -0.251
+Low volatility top-k (net)                 0.087              0.099   0.894        -0.189     0.584         0.190 0.292         0.048         1.917               -0.126   -3.169
+High volatility top-k (net)                0.447              0.371   1.184        -0.565     0.595         0.112 1.680         0.207         2.996                0.226    3.257
+Relative strength 60D top-k (net)          0.353              0.267   1.269        -0.395     0.620         0.414 0.971         0.205         3.339                0.125    2.287
+Equal-weight universe                      0.222              0.163   1.314        -0.249     0.629           NaN 0.886         0.091         5.139                0.000      NaN
+SPY                                        0.131              0.170   0.812        -0.287     0.614           NaN   NaN           NaN           NaN                  NaN      NaN
+
+Model vs 1,000 random top-3 portfolios
+======================================
+                                Model (gross)  Random median  Random 95th pct  Model percentile
+Mean return (ann., arithmetic)          0.381          0.213            0.281             1.000
+Sharpe                                  1.078          1.020            1.327             0.628
+
+Rank IC (Spearman of score vs realised 5-day return)
+====================================================
+                                  Mean IC  IC std  IC IR  IC t-stat  IC > 0
+XGB score                           0.029   0.337  0.087      2.126   0.543
+Momentum 12-1                       0.047   0.391  0.121      2.960   0.550
+Reversal 1M                        -0.024   0.380 -0.063     -1.533   0.453
+Low volatility                     -0.072   0.429 -0.168     -4.112   0.415
+High volatility                     0.072   0.429  0.168      4.112   0.584
+Relative strength 60D               0.031   0.384  0.079      1.943   0.548
+XGB score vs vol-adjusted return   -0.009   0.300 -0.030     -0.744   0.492
+
+Top-3 minus bottom-3 spread: 23.82% ann., t = 2.73
+
+Model score vs simple signals
+=============================
+                       Avg cross-sectional Spearman with XGB score
+Momentum 12-1                                                0.194
+Reversal 1M                                                 -0.009
+Low volatility                                              -0.672
+High volatility                                              0.672
+Relative strength 60D                                        0.100
+
+Selection frequency: NVDA 91%, TSLA 88%, AMZN 42%, XOM 26%, AAPL 15%, TLT 14%, JPM 8%, GLD 7%, MSFT 4%, KO 2%, JNJ 2%, PG 1%
+
+Cost sensitivity (XGB top-3, equal weight)
+==========================================
+        Annual return  Sharpe
+0 bps           0.374   1.078
+5 bps           0.360   1.050
+10 bps          0.347   1.022
+20 bps          0.321   0.966
+50 bps          0.245   0.798
+
+By calendar year (compounded returns)
+=====================================
+      model  universe    spy  mean_ic  periods  beat universe
+year                                                         
+2015  0.360     0.081 -0.029    0.073       51           True
+2016  0.497     0.316  0.205    0.061       50           True
+2017  0.554     0.312  0.218    0.052       50           True
+2018 -0.063     0.019 -0.028    0.018       51          False
+2019  0.347     0.354  0.275    0.076       50          False
+2020  1.174     0.531  0.195    0.044       51           True
+2021  0.536     0.293  0.252   -0.034       50           True
+2022 -0.329    -0.185 -0.176   -0.039       50          False
+2023  1.003     0.386  0.250    0.049       50           True
+2024  0.936     0.333  0.258    0.005       51           True
+2025  0.233     0.262  0.210    0.018       50          False
+2026 -0.100     0.110  0.044    0.026       44          False
+Years beating EW universe: 7 / 12
+
+By market regime (known at signal date)
+=======================================
+                Periods  Mean IC  Active vs EW (ann.)  t (active)
+Regime                                                           
+SPY < 200d SMA      101    0.031                0.307       1.371
+SPY > 200d SMA      497    0.029                0.126       1.960
+Low vol             296    0.024                0.138       1.584
+High vol            302    0.034                0.176       1.793
+
+Top-10 features by mean |SHAP| (out-of-sample)
+==============================================
+                        0
+volatility_252d    0.1936
+correlation_spy_60 0.1080
+sma_200            0.1011
+sma_20             0.0781
+sma_50             0.0674
+beta_spy_252       0.0555
+correlation_spy_20 0.0420
+volatility_60d     0.0405
+beta_spy_60        0.0339
+drawdown           0.0302
+
+
+######## clean_cs ########
+Universe: 13 assets | features: 31 | execution lag: 1 day(s) | cs-rank: True
+Test periods: 598 (2015-01-02 -> 2026-11-16), top-3, 5 bps per unit traded
+
+Performance (non-overlapping 5-day periods)
+===========================================
+                                   Annual return  Annual volatility  Sharpe  Max drawdown  Hit rate  Avg turnover  Beta  Alpha (ann.)  Alpha t-stat  Active vs EW (ann.)  t vs EW
+Strategy                                                                                                                                                                         
+XGB top-k (net)                            0.413              0.359   1.145        -0.499     0.592         0.338 1.574         0.193         2.770                0.197    2.941
+XGB top-k inv-vol (net)                    0.362              0.324   1.121        -0.471     0.607         0.481 1.433         0.164         2.648                0.149    2.547
+Momentum 12-1 top-k (net)                  0.344              0.298   1.146        -0.358     0.600         0.242 1.285         0.163         2.772                0.127    2.347
+Reversal 1M top-k (net)                    0.177              0.274   0.735        -0.420     0.574         0.817 1.152         0.042         0.748               -0.013   -0.251
+Low volatility top-k (net)                 0.087              0.099   0.894        -0.189     0.584         0.190 0.292         0.048         1.917               -0.126   -3.169
+High volatility top-k (net)                0.447              0.371   1.184        -0.565     0.595         0.112 1.680         0.207         2.996                0.226    3.257
+Relative strength 60D top-k (net)          0.353              0.267   1.269        -0.395     0.620         0.414 0.971         0.205         3.339                0.125    2.287
+Equal-weight universe                      0.222              0.163   1.314        -0.249     0.629           NaN 0.886         0.091         5.139                0.000      NaN
+SPY                                        0.131              0.170   0.812        -0.287     0.614           NaN   NaN           NaN           NaN                  NaN      NaN
+
+Model vs 1,000 random top-3 portfolios
+======================================
+                                Model (gross)  Random median  Random 95th pct  Model percentile
+Mean return (ann., arithmetic)          0.420          0.213            0.281             1.000
+Sharpe                                  1.169          1.020            1.327             0.793
+
+Rank IC (Spearman of score vs realised 5-day return)
+====================================================
+                                  Mean IC  IC std  IC IR  IC t-stat  IC > 0
+XGB score                           0.040   0.347  0.116      2.840   0.554
+Momentum 12-1                       0.047   0.391  0.121      2.960   0.550
+Reversal 1M                        -0.024   0.380 -0.063     -1.533   0.453
+Low volatility                     -0.072   0.429 -0.168     -4.112   0.415
+High volatility                     0.072   0.429  0.168      4.112   0.584
+Relative strength 60D               0.031   0.384  0.079      1.943   0.548
+XGB score vs vol-adjusted return   -0.002   0.317 -0.005     -0.128   0.495
+
+Top-3 minus bottom-3 spread: 32.34% ann., t = 3.56
+
+Model score vs simple signals
+=============================
+                       Avg cross-sectional Spearman with XGB score
+Momentum 12-1                                                0.233
+Reversal 1M                                                 -0.018
+Low volatility                                              -0.723
+High volatility                                              0.723
+Relative strength 60D                                        0.083
+
+Selection frequency: NVDA 93%, TSLA 93%, AMZN 50%, XOM 23%, AAPL 10%, JPM 10%, TLT 10%, GLD 7%, MSFT 4%, PG 1%, JNJ 1%
+
+Cost sensitivity (XGB top-3, equal weight)
+==========================================
+        Annual return  Sharpe
+0 bps           0.425   1.169
+5 bps           0.413   1.145
+10 bps          0.401   1.121
+20 bps          0.377   1.073
+50 bps          0.309   0.930
+
+By calendar year (compounded returns)
+=====================================
+      model  universe    spy  mean_ic  periods  beat universe
+year                                                         
+2015  0.471     0.081 -0.029    0.120       51           True
+2016  0.636     0.316  0.205    0.066       50           True
+2017  0.497     0.312  0.218    0.064       50           True
+2018  0.002     0.019 -0.028    0.019       51          False
+2019  0.388     0.354  0.275    0.071       50           True
+2020  1.731     0.531  0.195    0.055       51           True
+2021  0.536     0.293  0.252   -0.012       50           True
+2022 -0.445    -0.185 -0.176   -0.035       50          False
+2023  1.173     0.386  0.250    0.084       50           True
+2024  1.070     0.333  0.258    0.028       51           True
+2025  0.331     0.262  0.210    0.053       50           True
+2026 -0.134     0.110  0.044   -0.043       44          False
+Years beating EW universe: 9 / 12
+
+By market regime (known at signal date)
+=======================================
+                Periods  Mean IC  Active vs EW (ann.)  t (active)
+Regime                                                           
+SPY < 200d SMA      101    0.065                0.295       1.272
+SPY > 200d SMA      497    0.035                0.177       2.702
+Low vol             296    0.036                0.201       2.362
+High vol            302    0.045                0.194       1.871
+
+Top-10 features by mean |SHAP| (out-of-sample)
+==============================================
+                        0
+volatility_252d    0.3146
+correlation_spy_60 0.1163
+volatility_60d     0.0928
+correlation_spy_20 0.0680
+sma50_vs_sma200    0.0503
+beta_spy_252       0.0426
+max_drawdown_252d  0.0396
+beta_spy_60        0.0344
+max_drawdown_60d   0.0333
+volatility_5d      0.0212
+
+
+######## clean_cs_stocks ########
+Universe: 10 assets | features: 31 | execution lag: 1 day(s) | cs-rank: True
+Test periods: 598 (2015-01-02 -> 2026-11-16), top-3, 5 bps per unit traded
+
+Performance (non-overlapping 5-day periods)
+===========================================
+                                   Annual return  Annual volatility  Sharpe  Max drawdown  Hit rate  Avg turnover  Beta  Alpha (ann.)  Alpha t-stat  Active vs EW (ann.)  t vs EW
+Strategy                                                                                                                                                                         
+XGB top-k (net)                            0.437              0.359   1.193        -0.521     0.590         0.375 1.581         0.210         3.023                0.174    2.877
+XGB top-k inv-vol (net)                    0.390              0.327   1.174        -0.497     0.602         0.513 1.448         0.183         2.928                0.129    2.415
+Momentum 12-1 top-k (net)                  0.353              0.300   1.160        -0.358     0.602         0.211 1.303         0.168         2.842                0.094    1.857
+Reversal 1M top-k (net)                    0.176              0.288   0.709        -0.489     0.567         0.740 1.266         0.029         0.525               -0.050   -0.994
+Low volatility top-k (net)                 0.108              0.146   0.774        -0.193     0.559         0.116 0.501         0.044         1.264               -0.141   -3.072
+High volatility top-k (net)                0.449              0.371   1.189        -0.565     0.594         0.115 1.682         0.209         3.025                0.187    2.995
+Relative strength 60D top-k (net)          0.399              0.276   1.358        -0.372     0.614         0.391 1.025         0.233         3.729                0.121    2.252
+Equal-weight universe                      0.265              0.193   1.319        -0.284     0.630           NaN 1.040         0.110         4.981                0.000      NaN
+SPY                                        0.131              0.170   0.812        -0.287     0.614           NaN   NaN           NaN           NaN                  NaN      NaN
+
+Model vs 1,000 random top-3 portfolios
+======================================
+                                Model (gross)  Random median  Random 95th pct  Model percentile
+Mean return (ann., arithmetic)          0.438          0.255            0.318             1.000
+Sharpe                                  1.220          1.072            1.318             0.823
+
+Rank IC (Spearman of score vs realised 5-day return)
+====================================================
+                                  Mean IC  IC std  IC IR  IC t-stat  IC > 0
+XGB score                           0.043   0.424  0.102      2.494   0.552
+Momentum 12-1                       0.039   0.419  0.093      2.265   0.528
+Reversal 1M                        -0.025   0.409 -0.061     -1.494   0.450
+Low volatility                     -0.061   0.469 -0.130     -3.182   0.430
+High volatility                     0.061   0.469  0.130      3.182   0.570
+Relative strength 60D               0.034   0.423  0.081      1.984   0.537
+XGB score vs vol-adjusted return    0.013   0.389  0.034      0.842   0.503
+
+Top-3 minus bottom-3 spread: 32.95% ann., t = 3.44
+
+Model score vs simple signals
+=============================
+                       Avg cross-sectional Spearman with XGB score
+Momentum 12-1                                                0.233
+Reversal 1M                                                  0.004
+Low volatility                                              -0.723
+High volatility                                              0.723
+Relative strength 60D                                        0.088
+
+Selection frequency: TSLA 94%, NVDA 90%, AMZN 50%, XOM 26%, AAPL 16%, JPM 10%, MSFT 6%, PG 3%, JNJ 2%, KO 2%
+
+Cost sensitivity (XGB top-3, equal weight)
+==========================================
+        Annual return  Sharpe
+0 bps           0.451   1.220
+5 bps           0.437   1.193
+10 bps          0.424   1.167
+20 bps          0.397   1.114
+50 bps          0.320   0.954
+
+By calendar year (compounded returns)
+=====================================
+      model  universe    spy  mean_ic  periods  beat universe
+year                                                         
+2015  0.381     0.115 -0.029    0.092       51           True
+2016  0.918     0.387  0.205    0.085       50           True
+2017  0.559     0.371  0.218    0.063       50           True
+2018 -0.073     0.025 -0.028    0.034       51          False
+2019  0.626     0.392  0.275    0.101       50           True
+2020  1.926     0.643  0.195    0.124       51           True
+2021  0.437     0.370  0.252   -0.026       50           True
+2022 -0.459    -0.202 -0.176   -0.064       50          False
+2023  1.327     0.479  0.250    0.095       50           True
+2024  1.061     0.389  0.258    0.059       51           True
+2025  0.192     0.246  0.210    0.009       50          False
+2026 -0.086     0.167  0.044   -0.067       44          False
+Years beating EW universe: 8 / 12
+
+By market regime (known at signal date)
+=======================================
+                Periods  Mean IC  Active vs EW (ann.)  t (active)
+Regime                                                           
+SPY < 200d SMA      101    0.068                0.161       0.778
+SPY > 200d SMA      497    0.038                0.177       2.968
+Low vol             296    0.028                0.161       2.062
+High vol            302    0.059                0.187       2.024
+
+Top-10 features by mean |SHAP| (out-of-sample)
+==============================================
+                        0
+volatility_252d    0.2131
+volatility_60d     0.0855
+max_drawdown_252d  0.0779
+correlation_spy_60 0.0580
+sma50_vs_sma200    0.0445
+beta_spy_60        0.0330
+max_drawdown_60d   0.0298
+correlation_spy_20 0.0274
+return_252d        0.0248
+volatility_20d     0.0234
+
+
+######## clean_cs_voladj ########
+Universe: 13 assets | features: 31 | execution lag: 1 day(s) | cs-rank: True
+Test periods: 598 (2015-01-02 -> 2026-11-16), top-3, 5 bps per unit traded
+
+Performance (non-overlapping 5-day periods)
+===========================================
+                                   Annual return  Annual volatility  Sharpe  Max drawdown  Hit rate  Avg turnover  Beta  Alpha (ann.)  Alpha t-stat  Active vs EW (ann.)  t vs EW
+Strategy                                                                                                                                                                         
+XGB top-k (net)                            0.202              0.199   1.023        -0.276     0.584         0.906 0.671         0.111         2.328               -0.010   -0.231
+XGB top-k inv-vol (net)                    0.128              0.149   0.885        -0.179     0.570         0.951 0.464         0.068         1.831               -0.082   -2.084
+Momentum 12-1 top-k (net)                  0.344              0.298   1.146        -0.358     0.600         0.242 1.285         0.163         2.772                0.127    2.347
+Reversal 1M top-k (net)                    0.177              0.274   0.735        -0.420     0.574         0.817 1.152         0.042         0.748               -0.013   -0.251
+Low volatility top-k (net)                 0.087              0.099   0.894        -0.189     0.584         0.190 0.292         0.048         1.917               -0.126   -3.169
+High volatility top-k (net)                0.447              0.371   1.184        -0.565     0.595         0.112 1.680         0.207         2.996                0.226    3.257
+Relative strength 60D top-k (net)          0.353              0.267   1.269        -0.395     0.620         0.414 0.971         0.205         3.339                0.125    2.287
+Equal-weight universe                      0.222              0.163   1.314        -0.249     0.629           NaN 0.886         0.091         5.139                0.000      NaN
+SPY                                        0.131              0.170   0.812        -0.287     0.614           NaN   NaN           NaN           NaN                  NaN      NaN
+
+Model vs 1,000 random top-3 portfolios
+======================================
+                                Model (gross)  Random median  Random 95th pct  Model percentile
+Mean return (ann., arithmetic)          0.227          0.213            0.281             0.635
+Sharpe                                  1.137          1.020            1.327             0.729
+
+Rank IC (Spearman of score vs realised 5-day return)
+====================================================
+                                  Mean IC  IC std  IC IR  IC t-stat  IC > 0
+XGB score                          -0.020   0.296 -0.067     -1.650   0.472
+Momentum 12-1                       0.047   0.391  0.121      2.960   0.550
+Reversal 1M                        -0.024   0.380 -0.063     -1.533   0.453
+Low volatility                     -0.072   0.429 -0.168     -4.112   0.415
+High volatility                     0.072   0.429  0.168      4.112   0.584
+Relative strength 60D               0.031   0.384  0.079      1.943   0.548
+XGB score vs vol-adjusted return   -0.026   0.315 -0.084     -2.051   0.483
+
+Top-3 minus bottom-3 spread: -0.48% ann., t = -0.07
+
+Model score vs simple signals
+=============================
+                       Avg cross-sectional Spearman with XGB score
+Momentum 12-1                                                0.026
+Reversal 1M                                                  0.165
+Low volatility                                               0.053
+High volatility                                             -0.053
+Relative strength 60D                                       -0.084
+
+Selection frequency: TLT 55%, GLD 39%, NVDA 28%, XOM 26%, AMZN 24%, KO 23%, TSLA 23%, JNJ 22%, PG 20%, AAPL 15%, JPM 14%, MSFT 10%, SPY 1%
+
+Cost sensitivity (XGB top-3, equal weight)
+==========================================
+        Annual return  Sharpe
+0 bps           0.230   1.137
+5 bps           0.202   1.023
+10 bps          0.175   0.909
+20 bps          0.123   0.680
+50 bps         -0.021  -0.007
+
+By calendar year (compounded returns)
+=====================================
+      model  universe    spy  mean_ic  periods  beat universe
+year                                                         
+2015  0.158     0.081 -0.029    0.060       51           True
+2016  0.424     0.316  0.205    0.035       50           True
+2017  0.316     0.312  0.218   -0.061       50           True
+2018 -0.098     0.019 -0.028   -0.038       51          False
+2019  0.244     0.354  0.275   -0.042       50          False
+2020  0.745     0.531  0.195    0.001       51           True
+2021  0.337     0.293  0.252   -0.023       50           True
+2022  0.060    -0.185 -0.176    0.056       50           True
+2023  0.164     0.386  0.250   -0.109       50          False
+2024  0.162     0.333  0.258   -0.029       51          False
+2025  0.094     0.262  0.210   -0.037       50          False
+2026 -0.001     0.110  0.044   -0.058       44          False
+Years beating EW universe: 6 / 12
+
+By market regime (known at signal date)
+=======================================
+                Periods  Mean IC  Active vs EW (ann.)  t (active)
+Regime                                                           
+SPY < 200d SMA      101    0.011                0.086       0.649
+SPY > 200d SMA      497   -0.026               -0.029      -0.665
+Low vol             296   -0.015                0.025       0.454
+High vol            302   -0.024               -0.045      -0.681
+
+Top-10 features by mean |SHAP| (out-of-sample)
+==============================================
+                        0
+volatility_252d    0.1050
+beta_spy_60        0.0563
+volatility_60d     0.0530
+correlation_spy_60 0.0437
+max_drawdown_60d   0.0390
+correlation_spy_20 0.0334
+beta_spy_252       0.0333
+sma20_vs_sma50     0.0333
+momentum_60d       0.0321
+sma50_vs_sma200    0.0295
+
+
+######## clean_cs_stocks_voladj ########
+Universe: 10 assets | features: 31 | execution lag: 1 day(s) | cs-rank: True
+Test periods: 598 (2015-01-02 -> 2026-11-16), top-3, 5 bps per unit traded
+
+Performance (non-overlapping 5-day periods)
+===========================================
+                                   Annual return  Annual volatility  Sharpe  Max drawdown  Hit rate  Avg turnover  Beta  Alpha (ann.)  Alpha t-stat  Active vs EW (ann.)  t vs EW
+Strategy                                                                                                                                                                         
+XGB top-k (net)                            0.290              0.253   1.136        -0.376     0.577         0.930 1.093         0.136         2.718                0.033    0.777
+XGB top-k inv-vol (net)                    0.214              0.210   1.032        -0.283     0.595         0.992 0.920         0.089         2.188               -0.038   -1.003
+Momentum 12-1 top-k (net)                  0.353              0.300   1.160        -0.358     0.602         0.211 1.303         0.168         2.842                0.094    1.857
+Reversal 1M top-k (net)                    0.176              0.288   0.709        -0.489     0.567         0.740 1.266         0.029         0.525               -0.050   -0.994
+Low volatility top-k (net)                 0.108              0.146   0.774        -0.193     0.559         0.116 0.501         0.044         1.264               -0.141   -3.072
+High volatility top-k (net)                0.449              0.371   1.189        -0.565     0.594         0.115 1.682         0.209         3.025                0.187    2.995
+Relative strength 60D top-k (net)          0.399              0.276   1.358        -0.372     0.614         0.391 1.025         0.233         3.729                0.121    2.252
+Equal-weight universe                      0.265              0.193   1.319        -0.284     0.630           NaN 1.040         0.110         4.981                0.000      NaN
+SPY                                        0.131              0.170   0.812        -0.287     0.614           NaN   NaN           NaN           NaN                  NaN      NaN
+
+Model vs 1,000 random top-3 portfolios
+======================================
+                                Model (gross)  Random median  Random 95th pct  Model percentile
+Mean return (ann., arithmetic)          0.311          0.255            0.318             0.928
+Sharpe                                  1.229          1.072            1.318             0.843
+
+Rank IC (Spearman of score vs realised 5-day return)
+====================================================
+                                  Mean IC  IC std  IC IR  IC t-stat  IC > 0
+XGB score                           0.000   0.339  0.001      0.018   0.503
+Momentum 12-1                       0.039   0.419  0.093      2.265   0.528
+Reversal 1M                        -0.025   0.409 -0.061     -1.494   0.450
+Low volatility                     -0.061   0.469 -0.130     -3.182   0.430
+High volatility                     0.061   0.469  0.130      3.182   0.570
+Relative strength 60D               0.034   0.423  0.081      1.984   0.537
+XGB score vs vol-adjusted return    0.003   0.333  0.008      0.187   0.500
+
+Top-3 minus bottom-3 spread: 7.29% ann., t = 1.05
+
+Model score vs simple signals
+=============================
+                       Avg cross-sectional Spearman with XGB score
+Momentum 12-1                                                0.029
+Reversal 1M                                                  0.224
+Low volatility                                               0.083
+High volatility                                             -0.083
+Relative strength 60D                                       -0.109
+
+Selection frequency: KO 40%, NVDA 37%, TSLA 36%, JNJ 35%, PG 34%, XOM 32%, AMZN 31%, JPM 22%, AAPL 22%, MSFT 12%
+
+Cost sensitivity (XGB top-3, equal weight)
+==========================================
+        Annual return  Sharpe
+0 bps           0.321   1.229
+5 bps           0.290   1.136
+10 bps          0.260   1.042
+20 bps          0.203   0.856
+50 bps          0.045   0.300
+
+By calendar year (compounded returns)
+=====================================
+      model  universe    spy  mean_ic  periods  beat universe
+year                                                         
+2015  0.149     0.115 -0.029    0.065       51           True
+2016  0.513     0.387  0.205    0.048       50           True
+2017  0.288     0.371  0.218   -0.047       50          False
+2018  0.085     0.025 -0.028    0.011       51           True
+2019  0.248     0.392  0.275   -0.034       50          False
+2020  0.909     0.643  0.195    0.015       51           True
+2021  0.725     0.370  0.252    0.017       50           True
+2022  0.086    -0.202 -0.176    0.055       50           True
+2023  0.494     0.479  0.250   -0.015       50           True
+2024  0.382     0.389  0.258   -0.013       51          False
+2025 -0.081     0.246  0.210   -0.060       50          False
+2026 -0.001     0.167  0.044   -0.047       44          False
+Years beating EW universe: 7 / 12
+
+By market regime (known at signal date)
+=======================================
+                Periods  Mean IC  Active vs EW (ann.)  t (active)
+Regime                                                           
+SPY < 200d SMA      101    0.011                0.078       0.594
+SPY > 200d SMA      497   -0.002                0.024       0.546
+Low vol             296   -0.011               -0.009      -0.159
+High vol            302    0.011                0.074       1.177
+
+Top-10 features by mean |SHAP| (out-of-sample)
+==============================================
+                        0
+volatility_252d    0.0716
+beta_spy_60        0.0507
+max_drawdown_60d   0.0424
+max_drawdown_252d  0.0361
+volatility_60d     0.0315
+correlation_spy_60 0.0314
+momentum_60d       0.0301
+sma20_vs_sma50     0.0274
+sma50_vs_sma200    0.0267
+return_252d        0.0247
